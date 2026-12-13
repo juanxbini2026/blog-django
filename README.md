@@ -4,9 +4,9 @@ Proyecto base de un blog web hecho con Django, para la Diplomatura de Python de 
 
 ## Descripción
 
-Este repositorio tiene la estructura inicial del blog: el proyecto Django `blog_project` y la app `posts`, ya registrada y con el idioma y la zona horaria configurados en español (Argentina).
+Este repositorio tiene el blog en construcción: el proyecto Django `blog_project` y la app `posts`, con el idioma y la zona horaria configurados en español (Argentina).
 
-Por ahora no tiene modelos, vistas ni templates. Se van agregando en las próximas entregas.
+Por ahora el sitio tiene dos páginas, Inicio y Acerca de, armadas con templates que heredan de un template base, un menú de navegación y estilos CSS. Todavía no usa base de datos: los modelos se agregan en las próximas entregas.
 
 ## Requisitos
 
@@ -61,7 +61,10 @@ Levantar el servidor de desarrollo:
 python manage.py runserver
 ```
 
-Abrir en el navegador: http://127.0.0.1:8000/
+Páginas disponibles:
+
+- Inicio: http://127.0.0.1:8000/
+- Acerca de: http://127.0.0.1:8000/acerca/
 
 Para cortar el servidor: `Ctrl + C`.
 
@@ -74,7 +77,16 @@ blog-django/
 ├── manage.py
 ├── requirements.txt
 ├── blog_project/     # configuración del proyecto (settings, urls)
+├── docs/             # notas de las entregas
 └── posts/            # app de las publicaciones del blog
+    ├── urls.py       # rutas de la app
+    ├── views.py      # vistas inicio y acerca
+    ├── templates/posts/
+    │   ├── base.html     # estructura común: menú, bloques y CSS
+    │   ├── inicio.html
+    │   └── acerca.html
+    └── static/posts/css/
+        └── estilos.css
 ```
 
 ## Aplicaciones
@@ -88,3 +100,7 @@ En `blog_project/settings.py`:
 - `INSTALLED_APPS` incluye `'posts.apps.PostsConfig'`
 - `LANGUAGE_CODE = 'es-ar'`
 - `TIME_ZONE = 'America/Argentina/Buenos_Aires'`
+
+## Notas de las entregas
+
+- [Pre-entrega 8](docs/notas_preentrega_8.md): cómo viaja un pedido desde el navegador hasta Django (rutas, vistas, templates y archivos estáticos), con un diagrama y los mensajes HTTP.
