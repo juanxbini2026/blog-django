@@ -10,8 +10,16 @@ Por ahora el sitio tiene dos páginas, Inicio y Acerca de, armadas con templates
 
 ## Requisitos
 
-- Python 3.12 o superior
+- Python 3.12 o superior (Django 6.1.4, la versión que usa el proyecto, no funciona con versiones anteriores)
 - Git
+
+Para ver qué versión de Python tenés instalada:
+
+```bash
+python --version
+```
+
+Si tenés varias versiones instaladas en Windows, podés crear el entorno virtual con una en particular usando `py -3.12 -m venv venv` en lugar del comando de abajo.
 
 ## Instalación
 
